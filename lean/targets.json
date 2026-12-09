@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-064732-1F0E-HanPedonMetallicHankelUnbounded",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, let $\\Phi_n(q)=\\sum_{i\\ge 0}f_iq^i$ be the $n$-th $q$-metallic series. For nonnegative integers $\\ell$ and $j$, define\n\n$$\n\\Delta_j^{(\\ell)}=\\det\\bigl(f_{\\ell+a+b}\\bigr)_{0\\le a,b<j},\\qquad \\Delta_0^{(\\ell)}=1.\n$$\n\nProve that for every shift $\\ell\\ge n+3$ the sequence $(\\Delta_j^{(\\ell)})_{j\\ge 0}$ is unbounded in absolute value. That is,\n\n$$\n\\forall M\\in\\mathbb{Z}_{\\ge 0}\\quad \\exists j\\in\\mathbb{Z}_{\\ge 0}\\quad \\left|\\Delta_j^{(\\ell)}\\right|>M.\n$$",
+          "title": "Han–Pedon Conjecture E(2) on unbounded shifted Hankel determinants of q-metallic numbers",
+          "value": "E(2) identifies $\\ell=n+3$ as the first shift in the unbounded regime. Theorem B gives bounded sequences through $\\ell=n+1$, and E(1) concerns a separate boundedness and periodicity statement at $\\ell=n+2$."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，设 $\\Phi_n(q)=\\sum_{i\\ge 0}f_iq^i$ 为第 $n$ 个 $q$ 金属数的形式幂级数。对非负整数 $\\ell$ 和 $j$，定义\n\n$$\n\\Delta_j^{(\\ell)}=\\det\\bigl(f_{\\ell+a+b}\\bigr)_{0\\le a,b<j},\\qquad \\Delta_0^{(\\ell)}=1.\n$$\n\n证明对每个移位 $\\ell\\ge n+3$，数列 $(\\Delta_j^{(\\ell)})_{j\\ge 0}$ 的绝对值无界，即\n\n$$\n\\forall M\\in\\mathbb{Z}_{\\ge 0}\\quad \\exists j\\in\\mathbb{Z}_{\\ge 0}\\quad \\left|\\Delta_j^{(\\ell)}\\right|>M.\n$$",
+          "title": "Han–Pedon 猜想 E(2) 关于 q 金属数移位 Hankel 行列式的无界性",
+          "value": "E(2) 确定无界区间从移位 $\\ell=n+3$ 开始。定理 B 给出截至 $\\ell=n+1$ 的有界性，E(1) 则单独讨论 $\\ell=n+2$ 的有界性与周期性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Guo-Niu Han",
+          "Emmanuel Pedon"
+        ],
+        "locator": "§1, p. 9, Conjecture E(2), “All sequences … with ℓ ⩾ n + 3 are unbounded.” Read the printed superscript n+2 as the varying shift ℓ. See (1.1) on p. 2, (1.2) on p. 2 and (2.5)–(2.6) on p. 12 for the definitions.",
+        "path": "README.md",
+        "prior_credit": "Guo-Niu Han and Emmanuel Pedon pose E(2) in the cited paper. TrureTuring proves the full conjecture at commit 837f9c718ae0607cf45876459311ba4677717d22 in D5.S3.Combinatorics.MetallicHankel.MetallicHankelUnbounded.result. The proof includes the q-golden case, growth at the first admissible shift, and the bounded-strip argument for all larger shifts.",
+        "revision": "a0eb5664d3592d4faf8e59315c6b3d47482e81d4",
+        "sha256": "71697cdf5299b13c6c02a4f33d43704e5708fc41a88542ef6af36593c647db09"
+      },
+      "state": "preparing",
+      "target_digest": "cc3b9f843381474ed6d11f9a32f9ddf10568fb5caa29104c15f95799290733be"
+    }
+  }
 }
