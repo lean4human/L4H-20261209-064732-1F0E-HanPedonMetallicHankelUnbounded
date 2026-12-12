@@ -24,6 +24,30 @@
           "value": "E(2) 确定无界区间从移位 $\\ell=n+3$ 开始。定理 B 给出截至 $\\ell=n+1$ 的有界性，E(1) 则单独讨论 $\\ell=n+2$ 的有界性与周期性。"
         }
       },
+      "review": {
+        "boundary_cases": "Parameter one and the first eligible shift are included. Zero is a permitted matrix size and gives determinant one. A bound of zero remains in the quantified range.",
+        "correspondence": {
+          "conclusion": "Every nonnegative bound is strictly exceeded in absolute value by a determinant at some nonnegative size, for each eligible parameter and fixed eligible shift.",
+          "correspondence": "The source sentence prints the superscript for the shift two above the parameter while quantifying shifts at least three above it. The surrounding text and the notation on page two identify the variable shift. The integral expansion supplies the existence obligation.",
+          "definitions": "Page two defines the shifted Hankel determinant and the empty value. Page ten defines the q-integer. Page twelve gives the quadratic and the integral expansion with constant term one.",
+          "hypotheses": "The parameter is a positive integer. The series is integral and normalized by the stated equation. The shift is a natural number at least three above the parameter.",
+          "reviewer": "site-review-nFzl8TTYCkxodrt1b7skeqsqRZ7oRHMYS9CD_igAq8c",
+          "scope": "This review covers both frozen conjuncts of the second part of Conjecture E. The first part separately concerns the shift two above the parameter and has a separate topic record.",
+          "source_statement": "Section One, page nine, gives part two of Conjecture E by Guo-Niu Han and Emmanuel Pedon. It asks for absolute unboundedness of each shifted Hankel sequence from the first large shift onward."
+        },
+        "dependencies": "The source uses the q-integer, the integral formal series defined by its quadratic, the coefficient operation, finite matrix determinants and integer absolute value. The propositional target imports the Mathlib power series and determinant definitions.",
+        "domains": "Parameters and shifts are natural numbers subject to the specified lower bounds. Sizes and comparison bounds are natural numbers, coefficients and determinants are integers, and the series is formal.",
+        "evidence": {
+          "audit_sha256": "f9112c0ca376149a0577376f1049c41041b2d2ec006ba2c44d3761d19613d690",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c9977709274b02b1b467c4a2e9f315655c64df40b8b002be8191586917311def"
+        },
+        "nonvacuity": "The integral expansion with constant term one provides a normalized series for each positive parameter. The formal coefficient recursion uniquely determines that series. Each parameter admits its threshold shift.",
+        "preparer": "site-publication-a0eb5664d3592d4faf8e59315c6b3d47482e81d4",
+        "reviewer": "site-review-nFzl8TTYCkxodrt1b7skeqsqRZ7oRHMYS9CD_igAq8c",
+        "source_sha256": "71697cdf5299b13c6c02a4f33d43704e5708fc41a88542ef6af36593c647db09",
+        "target_digest": "cc3b9f843381474ed6d11f9a32f9ddf10568fb5caa29104c15f95799290733be"
+      },
       "source": {
         "authors": [
           "Guo-Niu Han",
@@ -35,7 +59,7 @@
         "revision": "a0eb5664d3592d4faf8e59315c6b3d47482e81d4",
         "sha256": "71697cdf5299b13c6c02a4f33d43704e5708fc41a88542ef6af36593c647db09"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cc3b9f843381474ed6d11f9a32f9ddf10568fb5caa29104c15f95799290733be"
     }
   }

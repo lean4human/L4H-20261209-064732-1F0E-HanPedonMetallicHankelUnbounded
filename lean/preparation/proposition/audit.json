@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first parameter is one. For every positive parameter the linear coefficient has constant term one, so at degree zero the equation sets the series constant term to one.",
+      "clause": "normalized-integral-series",
+      "conclusion": "A series qualifies exactly when its constant term is one and the entire left side of the paper's quadratic equation equals one as a formal series.",
+      "definitions": "The indeterminate X represents q, exponent two applies to the series, and the constant coefficient conjunct sets the coefficient at index zero to one.",
+      "dependencies": "The predicate uses the formal power series ring over the integers, the constant coefficient operation and the separately defined linear coefficient.",
+      "hypotheses": "The source takes the metallic parameter positive. The integral formal power series type and the two conjuncts carry the stated series conditions.",
+      "nonvacuity": "The Taylor expansion on page twelve has integral coefficients and constant term one for each positive parameter, as required by the predicate.",
+      "quantifiers": "Each positive integer parameter has its own series variable, and the normalization predicate can be tested on any integral formal series.",
+      "scope_and_credit": "Han and Pedon give the quadratic and the integral expansion on page twelve. Their normalization identifies the series to which the second conjecture applies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter one the finite sum contains only the zeroth power. Positivity also ensures that the whole linear coefficient has constant term one.",
+      "clause": "q-integer-and-linear-coefficient",
+      "conclusion": "This is the coefficient of the first power of the unknown series in the defining quadratic, with the subtraction and multiplication in the same order as the paper.",
+      "definitions": "The finite range sum encodes the q-integer. The linear coefficient multiplies one plus the parameter power of q by one minus q and subtracts q times the q-integer.",
+      "dependencies": "The finite range and natural powers of the series indeterminate give the polynomial form of the q-integer. All operations take place in the formal series ring.",
+      "hypotheses": "The ambient hypothesis of a positive metallic parameter ensures that the last exponent is exactly one less than the parameter.",
+      "nonvacuity": "The summation range is nonempty for each admitted parameter and gives a well-defined element of the integral formal power series ring.",
+      "quantifiers": "For the fixed parameter, the sum runs over all natural exponents strictly below that parameter, starting at zero.",
+      "scope_and_credit": "Equation Two dot One on page ten defines the q-integer used in Equation Two dot Five on page twelve of the Han and Pedon paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A size of zero gives an empty finite matrix whose determinant is one. A size of one gives the coefficient at the shift.",
+      "clause": "shifted-hankel-determinant",
+      "conclusion": "The matrix determinant computes the shifted Hankel number of the specified size, using the same coefficient indices as the displayed matrix in the paper.",
+      "definitions": "The matrix entry is the coefficient with index equal to the shift plus the row plus the column. The determinant is an integer.",
+      "dependencies": "Finite index types give the square matrix and the integer determinant implements the alternating sum over permutations, including the empty permutation.",
+      "hypotheses": "The input is the formal series described in the paper, and the determinant definition is well formed for every natural shift and size.",
+      "nonvacuity": "For every shift, size zero and size one are available and the definition also covers every larger finite size.",
+      "quantifiers": "The shift and size are nonnegative integers. The row and column each range independently over the size-many zero-based indices.",
+      "scope_and_credit": "Equations One dot One and One dot Two on page two of Han and Pedon fix the shift convention, the indexing and the empty determinant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first parameter is included. Existence concerns the metallic series before any choice of shift.",
+      "clause": "existence-for-every-positive-parameter",
+      "conclusion": "The first conjunct of the target explicitly requires a witness at every eligible parameter, independently of the unboundedness conjunct.",
+      "definitions": "The witness is an integral formal power series satisfying the normalized quadratic predicate for the chosen parameter.",
+      "dependencies": "The witness condition uses Equation Two dot Five and the integral expansion in Equation Two dot Six, both for the same metallic parameter.",
+      "hypotheses": "The only restriction on the parameter is that it is at least one, as in the definition of the metallic family.",
+      "nonvacuity": "The source gives the integral expansion of the metallic series for each parameter. The linear coefficient has constant term one, so the equation recursively fixes the next coefficient.",
+      "quantifiers": "The positive parameter is chosen universally before the existential quantifier over integral formal power series.",
+      "scope_and_credit": "Han and Pedon use the metallic series in the source conjecture. The frozen manuscript explicitly records its existence as part of the formal proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest shift is included. Zero is allowed as a size and as a bound, with the empty determinant exceeding the zero bound.",
+      "clause": "unbounded-at-every-eligible-shift",
+      "conclusion": "For the chosen shift and bound some size has determinant absolute value strictly greater than the bound. This is precisely absolute unboundedness of that fixed shifted sequence.",
+      "definitions": "The natural absolute value of the integer determinant is the absolute value in the source. Natural bounds coincide with nonnegative integer bounds.",
+      "dependencies": "This clause uses the integer determinant indexed by the shift and size and the natural absolute value of its signed integer result.",
+      "hypotheses": "The chosen series must be an integral normalized solution, and the chosen shift must meet the inclusive lower bound specified in the paper.",
+      "nonvacuity": "The source supplies a normalized series for each positive parameter. The threshold is attained by a natural shift, and every nonnegative bound is in range.",
+      "quantifiers": "For each positive parameter, each normalized solution, each shift at least three above the parameter and each natural bound, a size may be chosen.",
+      "scope_and_credit": "Han and Pedon pose part two on page nine. The varying shift follows the same sentence's threshold and the notation on page two. The fixed Trureturing theorem is the later proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c9977709274b02b1b467c4a2e9f315655c64df40b8b002be8191586917311def",
+  "repository": "lean4human/L4H-20261209-064732-1F0E-HanPedonMetallicHankelUnbounded",
+  "reviewer_operation": "site-review-nFzl8TTYCkxodrt1b7skeqsqRZ7oRHMYS9CD_igAq8c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the normalized integral series, its defining coefficient, the complete zero-based shifted determinant definition, existence at each positive parameter, and strict absolute unboundedness separately at every eligible shift. Equations One dot One, One dot Two, Two dot One, Two dot Five and Two dot Six support the definitions and existence. Page nine supplies the second conjecture's conclusion. The variable shift is fixed by the threshold in the same sentence and the notation on page two.",
+  "source_digest": "71697cdf5299b13c6c02a4f33d43704e5708fc41a88542ef6af36593c647db09",
+  "target_id": "proposition"
+}

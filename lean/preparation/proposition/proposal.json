@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, the series belongs to $\\mathbb{Z}[[q]]$, has $f_0=1$, and satisfies\n\n$$\nq\\Phi_n(q)^2+\\bigl((1+q^n)(1-q)-q[n]_q\\bigr)\\Phi_n(q)=1.\n$$",
+      "id": "normalized-integral-series",
+      "lean_fragment": "def HanPedonMetallicHankelUnbounded.IsMetallic (n : ℕ) (Φ : PowerSeries ℤ) : Prop :=\n  constantCoeff Φ = 1 ∧ X * Φ ^ 2 + HanPedonMetallicHankelUnbounded.linearCoeff n * Φ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nq\\Phi_n(q)^2+\\bigl((1+q^n)(1-q)-q[n]_q\\bigr)\\Phi_n(q)=1.\n$$\n\nHere $[n]_q=\\sum_{i=0}^{n-1}q^i$. The Lean statement includes existence of a normalized series for every $n\\ge 1$ and asserts unboundedness for every normalized solution.",
+      "id": "q-integer-and-linear-coefficient",
+      "lean_fragment": "noncomputable def HanPedonMetallicHankelUnbounded.linearCoeff (n : ℕ) : PowerSeries ℤ :=\n  (1 + X ^ n) * (1 - X) - X * ∑ i ∈ Finset.range n, X ^ i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 1$, let $\\Phi_n(q)=\\sum_{i\\ge 0}f_iq^i$ be the $n$-th $q$-metallic series. For nonnegative integers $\\ell$ and $j$, define\n\n$$\n\\Delta_j^{(\\ell)}=\\det\\bigl(f_{\\ell+a+b}\\bigr)_{0\\le a,b<j},\\qquad \\Delta_0^{(\\ell)}=1.\n$$",
+      "id": "shifted-hankel-determinant",
+      "lean_fragment": "noncomputable def HanPedonMetallicHankelUnbounded.shiftedHankel (Φ : PowerSeries ℤ) (ℓ j : ℕ) : ℤ :=\n  (Matrix.of fun a b : Fin j => PowerSeries.coeff (ℓ + a + b) Φ).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[n]_q=\\sum_{i=0}^{n-1}q^i$. The Lean statement includes existence of a normalized series for every $n\\ge 1$ and asserts unboundedness for every normalized solution.",
+      "id": "existence-for-every-positive-parameter",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (∃ Φ : PowerSeries ℤ, IsMetallic n Φ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every shift $\\ell\\ge n+3$ the sequence $(\\Delta_j^{(\\ell)})_{j\\ge 0}$ is unbounded in absolute value. That is,\n\n$$\n\\forall M\\in\\mathbb{Z}_{\\ge 0}\\quad \\exists j\\in\\mathbb{Z}_{\\ge 0}\\quad \\left|\\Delta_j^{(\\ell)}\\right|>M.\n$$",
+      "id": "unbounded-at-every-eligible-shift",
+      "lean_fragment": "    ∀ Φ : PowerSeries ℤ, IsMetallic n Φ → ∀ ℓ : ℕ, n + 3 ≤ ℓ → ∀ M : ℕ,\n      ∃ j : ℕ, M < (shiftedHankel Φ ℓ j).natAbs",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a0eb5664d3592d4faf8e59315c6b3d47482e81d4",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the integral power series, the shifted Hankel determinant and its empty value. It requires a normalized series to exist for each positive parameter and makes the strict unboundedness assertion for every normalized solution and every eligible shift.",
+      "credit": "Guo-Niu Han and Emmanuel Pedon posed the second part of Conjecture E in their paper on Hankel continued fractions for q-deformed metallic numbers. The Trureturing project subsequently formalized a proof covering every eligible shift.",
+      "motivation": "Han and Pedon proved that the determinant sequences remain bounded through the shift one above the metallic parameter. The second part of their conjecture asks for unbounded absolute values at every shift starting three above that parameter.",
+      "statement": "For every integer $n\\ge 1$, let $\\Phi_n(q)=\\sum_{i\\ge 0}f_iq^i$ be the $n$-th $q$-metallic series. For nonnegative integers $\\ell$ and $j$, define\n\n$$\n\\Delta_j^{(\\ell)}=\\det\\bigl(f_{\\ell+a+b}\\bigr)_{0\\le a,b<j},\\qquad \\Delta_0^{(\\ell)}=1.\n$$\n\nProve that for every shift $\\ell\\ge n+3$ the sequence $(\\Delta_j^{(\\ell)})_{j\\ge 0}$ is unbounded in absolute value. That is,\n\n$$\n\\forall M\\in\\mathbb{Z}_{\\ge 0}\\quad \\exists j\\in\\mathbb{Z}_{\\ge 0}\\quad \\left|\\Delta_j^{(\\ell)}\\right|>M.\n$$",
+      "title": "Han–Pedon Conjecture E(2) on unbounded shifted Hankel determinants of q-metallic numbers"
+    },
+    "zh": {
+      "contribution": "形式化陈述明确了整系数形式幂级数、移位汉克尔行列式及空行列式的取值。它对每个正整数参数要求归一化级数存在，并对每个归一化解及每个符合范围的移位要求行列式绝对值可严格超过任意给定的界。",
+      "credit": "Guo-Niu Han 和 Emmanuel Pedon 在关于金属数变形的汉克尔连分式论文中提出猜想 E 的第二问。Trureturing 项目后来给出了覆盖所有允许移位的形式化证明。",
+      "motivation": "Guo-Niu Han 和 Emmanuel Pedon 证明了移位至多比金属参数大一时的行列式数列有界。第二个子问考察从比金属参数大三开始的每个移位，要求行列式的绝对值无界。",
+      "statement": "对每个整数 $n\\ge 1$，设 $\\Phi_n(q)=\\sum_{i\\ge 0}f_iq^i$ 为第 $n$ 个 $q$ 金属数的形式幂级数。对非负整数 $\\ell$ 和 $j$，定义\n\n$$\n\\Delta_j^{(\\ell)}=\\det\\bigl(f_{\\ell+a+b}\\bigr)_{0\\le a,b<j},\\qquad \\Delta_0^{(\\ell)}=1.\n$$\n\n证明对每个移位 $\\ell\\ge n+3$，数列 $(\\Delta_j^{(\\ell)})_{j\\ge 0}$ 的绝对值无界，即\n\n$$\n\\forall M\\in\\mathbb{Z}_{\\ge 0}\\quad \\exists j\\in\\mathbb{Z}_{\\ge 0}\\quad \\left|\\Delta_j^{(\\ell)}\\right|>M.\n$$",
+      "title": "Han–Pedon 猜想 E(2) 关于 q 金属数移位 Hankel 行列式的无界性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-064732-1F0E-HanPedonMetallicHankelUnbounded",
+  "review_scope": {
+    "boundary_cases": "Parameter one and the first eligible shift are included. Zero is a permitted matrix size and gives determinant one. A bound of zero remains in the quantified range.",
+    "correspondence": {
+      "conclusion": "Every nonnegative bound is strictly exceeded in absolute value by a determinant at some nonnegative size, for each eligible parameter and fixed eligible shift.",
+      "correspondence": "The source sentence prints the superscript for the shift two above the parameter while quantifying shifts at least three above it. The surrounding text and the notation on page two identify the variable shift. The integral expansion supplies the existence obligation.",
+      "definitions": "Page two defines the shifted Hankel determinant and the empty value. Page ten defines the q-integer. Page twelve gives the quadratic and the integral expansion with constant term one.",
+      "hypotheses": "The parameter is a positive integer. The series is integral and normalized by the stated equation. The shift is a natural number at least three above the parameter.",
+      "reviewer": "site-review-nFzl8TTYCkxodrt1b7skeqsqRZ7oRHMYS9CD_igAq8c",
+      "scope": "This review covers both frozen conjuncts of the second part of Conjecture E. The first part separately concerns the shift two above the parameter and has a separate topic record.",
+      "source_statement": "Section One, page nine, gives part two of Conjecture E by Guo-Niu Han and Emmanuel Pedon. It asks for absolute unboundedness of each shifted Hankel sequence from the first large shift onward."
+    },
+    "dependencies": "The source uses the q-integer, the integral formal series defined by its quadratic, the coefficient operation, finite matrix determinants and integer absolute value. The propositional target imports the Mathlib power series and determinant definitions.",
+    "domains": "Parameters and shifts are natural numbers subject to the specified lower bounds. Sizes and comparison bounds are natural numbers, coefficients and determinants are integers, and the series is formal.",
+    "nonvacuity": "The integral expansion with constant term one provides a normalized series for each positive parameter. The formal coefficient recursion uniquely determines that series. Each parameter admits its threshold shift.",
+    "preparer": "site-publication-a0eb5664d3592d4faf8e59315c6b3d47482e81d4",
+    "reviewer": "site-review-nFzl8TTYCkxodrt1b7skeqsqRZ7oRHMYS9CD_igAq8c",
+    "source_sha256": "71697cdf5299b13c6c02a4f33d43704e5708fc41a88542ef6af36593c647db09",
+    "target_digest": "cc3b9f843381474ed6d11f9a32f9ddf10568fb5caa29104c15f95799290733be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Guo-Niu Han",
+      "Emmanuel Pedon"
+    ],
+    "locator": "§1, p. 9, Conjecture E(2), “All sequences … with ℓ ⩾ n + 3 are unbounded.” Read the printed superscript n+2 as the varying shift ℓ. See (1.1) on p. 2, (1.2) on p. 2 and (2.5)–(2.6) on p. 12 for the definitions.",
+    "path": "README.md",
+    "prior_credit": "Guo-Niu Han and Emmanuel Pedon pose E(2) in the cited paper. TrureTuring proves the full conjecture at commit 837f9c718ae0607cf45876459311ba4677717d22 in D5.S3.Combinatorics.MetallicHankel.MetallicHankelUnbounded.result. The proof includes the q-golden case, growth at the first admissible shift, and the bounded-strip argument for all larger shifts.",
+    "revision": "a0eb5664d3592d4faf8e59315c6b3d47482e81d4",
+    "sha256": "71697cdf5299b13c6c02a4f33d43704e5708fc41a88542ef6af36593c647db09"
+  },
+  "source_digest": "71697cdf5299b13c6c02a4f33d43704e5708fc41a88542ef6af36593c647db09",
+  "sources": {
+    "README.md": {
+      "sha256": "71697cdf5299b13c6c02a4f33d43704e5708fc41a88542ef6af36593c647db09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.PowerSeries.Basic\n\nopen PowerSeries\n\n/-- The coefficient of the linear term in the quadratic equation for the q-metallic series. -/\nnoncomputable def HanPedonMetallicHankelUnbounded.linearCoeff (n : ℕ) : PowerSeries ℤ :=\n  (1 + X ^ n) * (1 - X) - X * ∑ i ∈ Finset.range n, X ^ i\n\n/-- The normalized integral q-metallic series for parameter n. -/\ndef HanPedonMetallicHankelUnbounded.IsMetallic (n : ℕ) (Φ : PowerSeries ℤ) : Prop :=\n  constantCoeff Φ = 1 ∧ X * Φ ^ 2 + HanPedonMetallicHankelUnbounded.linearCoeff n * Φ = 1\n\n/-- The size-j Hankel determinant at shift ℓ, including the empty determinant. -/\nnoncomputable def HanPedonMetallicHankelUnbounded.shiftedHankel (Φ : PowerSeries ℤ) (ℓ j : ℕ) : ℤ :=\n  (Matrix.of fun a b : Fin j => PowerSeries.coeff (ℓ + a + b) Φ).det\n\nopen HanPedonMetallicHankelUnbounded\n\n/-- Han and Pedon, Conjecture E(2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (∃ Φ : PowerSeries ℤ, IsMetallic n Φ) ∧\n    ∀ Φ : PowerSeries ℤ, IsMetallic n Φ → ∀ ℓ : ℕ, n + 3 ≤ ℓ → ∀ M : ℕ,\n      ∃ j : ℕ, M < (shiftedHankel Φ ℓ j).natAbs\n",
+    "state": "preparing",
+    "target_digest": "cc3b9f843381474ed6d11f9a32f9ddf10568fb5caa29104c15f95799290733be"
+  },
+  "target_id": "proposition"
+}
